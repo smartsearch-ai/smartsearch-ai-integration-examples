@@ -48,6 +48,7 @@ class Fixture(http.server.BaseHTTPRequestHandler):
                 "body": body,
                 "form": form,
                 "auth": self.headers.get("Authorization"),
+                "accept": self.headers.get("Accept"),
                 "idempotency": self.headers.get("Idempotency-Key"),
             }
         )
@@ -221,6 +222,40 @@ class RestTests(unittest.TestCase):
                 request["path"],
                 r"^/(auth/realms/example/protocol/openid-connect/token|api/(core/(projects|usecases)/[^/]+/(search|mSearch)|workspace/v1/workspaces/[^/]+/(search|query|chat))|admin/search-admin/api/provisioning/v1/(capabilities|jobs(/demo-job(/items)?)?|integrations/demo-integration/principals))(\?.*)?$",
             )
+
+    def test_workplace_modes_and_session_continuation(self):
+        """Examples choose the public route/mode explicitly and retain the returned session."""
+        for name, route, mode, stream in [
+            ("search_workplace_as_service", "search", "retrieval_only", False),
+            ("retrieve_sources_only", "query", "retrieval_only", False),
+            ("ask_a_question", "query", "answer", False),
+            ("stream_an_answer", "query", "answer", True),
+            ("stream_chat_answer", "chat", "answer", True),
+        ]:
+            with self.subTest(example=name):
+                Fixture.requests.clear()
+                result = self.run_example(name)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                request = next(
+                    row for row in Fixture.requests if "/workspace/v1/" in row["path"]
+                )
+                self.assertEqual(
+                    request["path"], "/api/workspace/v1/workspaces/demo-workspace/" + route
+                )
+                self.assertEqual(request["body"].get("mode"), mode)
+                self.assertEqual(bool(request["body"].get("options", {}).get("stream")), stream)
+                self.assertIn(
+                    "text/event-stream" if stream else "application/json", request["accept"]
+                )
+                self.assertNotIn("user_context", request["body"])
+
+        Fixture.requests.clear()
+        result = self.run_example("chat_with_follow_up_questions")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        turns = [row for row in Fixture.requests if row["path"].endswith("/chat")]
+        self.assertEqual(len(turns), 2)
+        self.assertNotIn("session_id", turns[0]["body"])
+        self.assertEqual(turns[1]["body"]["session_id"], "demo-session")
 
     def test_auth_encoding_and_delegation(self):
         """Secrets are form-encoded; exchange includes repeated audiences and both token types."""
