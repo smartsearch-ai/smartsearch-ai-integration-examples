@@ -2,9 +2,10 @@
 
 Java, Python and direct HTTP clients use the same public Gateway routes. These
 operations already exist; SDK 4.7 alignment adds request-field coverage and clearer
-contracts. Public Java uses `co.smartsearchai:smartsearch-ai:0.2.0-SNAPSHOT`;
-Python uses `smartsearch-ai` version `4.7.0`. Package publication is separate from
-source support. Use supplied artifacts until publication is available.
+contracts. Public Java uses `co.smartsearchai:smartsearch-ai:0.2.0`;
+Python uses `smartsearch-ai` version `4.7.0`. These release versions are prepared,
+but Maven Central and PyPI publication are still pending. Use supplied artifacts
+until publication is verified; a version number alone does not establish availability.
 
 ## Routes and modes
 
