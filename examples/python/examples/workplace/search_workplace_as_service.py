@@ -4,7 +4,7 @@ Concepts. *Workplace* is SmartSearch AI's search and answer engine for company k
 *workspace* groups *sources* (connected document collections such as a file share or a wiki) and
 an answering agent that writes answers from them. Three calls:
 
-- search (this example): the matching documents, no language model. Use it for a results list.
+- search (this example): the matching documents, no generated answer. Use it for a results list.
 - query: one question, one answer written from the documents, with its sources
   (``ask_a_question``), or the sources only (``retrieve_sources_only``).
 - chat: like query, in a conversation where follow-up questions build on earlier turns

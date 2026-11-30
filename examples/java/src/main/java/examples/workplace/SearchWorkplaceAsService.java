@@ -13,7 +13,7 @@ import examples.SmartSearchConnectionConfig;
  * knowledge. A <i>workspace</i> groups <i>sources</i> (connected document collections such as a
  * file share or a wiki) and an answering agent that writes answers from them. Three calls:
  * <ul>
- *   <li><b>search</b> (this example): the matching documents, no language model. Use it for a
+ *   <li><b>search</b> (this example): the matching documents, no generated answer. Use it for a
  *       results list.</li>
  *   <li><b>query</b>: one question, one answer written from the documents, with its sources
  *       ({@code AskAQuestion}), or the sources only ({@code RetrieveSourcesOnly}).</li>

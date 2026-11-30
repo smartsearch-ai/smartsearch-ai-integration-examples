@@ -27,9 +27,12 @@ entitlement apply to all three routes; query/chat additionally use agentic gates
 
 Send `Authorization: Bearer <access-token>` obtained through the configured service
 credentials or approved user delegation flow. The caller needs Workspace READ
-permission, membership and access to the requested sources/documents. A workspace
-API key, when configured, must be bound to this workspace and have the matching
-operation scope. A load/ingestion key is not a search credential.
+permission, membership and access to the requested sources/documents. Canonical
+Workplace queries in 4.7 require an authenticated user, service user or approved
+delegated user identity. Legacy Workspace API keys do not supply that canonical
+caller identity, even when they have matching operation scopes; use the supported
+Bearer credentials above.
+A load/ingestion key is not a search credential.
 
 The server derives identity and document ACLs. Do not supply `user_context` fields
 such as `tenant_id`, `groups`, `roles` or `security_keys`, or server-owned
