@@ -6,11 +6,16 @@ are written for developers who have never used SmartSearch AI: follow the learni
 step, and read each example's comments alongside its output.
 
 > **Status:** preview. All four versions follow the same learning path.
-> Use the supplied public SDK preview built from SDK 4.5.0.7. Package publication is pending;
+> The 4.7 integration target uses public Java `0.2.0-SNAPSHOT` and Python `4.7.0`.
+> Package publication is pending;
 > follow the local artifact setup instructions below. TypeScript uses Node native HTTP calls;
 > REST uses `curl`. Neither depends on unpublished SDK packages.
 
 ## What you can do
+
+The [Workplace public API contract](docs/WORKPLACE_API_4.7.md) covers Java, Python,
+and direct REST calls. `query` defaults to retrieval-only; request `mode: "answer"`
+explicitly to generate an answer. `search` forces retrieval-only; `chat` forces answer.
 
 - **Search a SmartSearch AI project**: keyword, filtered, sorted, faceted, semantic and hybrid AI
   search, with reranking and precision control.

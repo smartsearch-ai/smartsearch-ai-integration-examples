@@ -79,7 +79,10 @@ which format your own schema accepts. See the [search guide](../java/SEARCH_GUID
 
 Each row is a separate module under [`src`](src). Run it by name; query words are optional.
 Source-filter and source-grant examples need `SMARTSEARCH_SOURCE_ID`; general Workplace calls do
-not. Answers/chat need an answering agent. User registration examples use federated no-password
+not. Query and chat need an active agent/model and agentic entitlement, including retrieval-only
+queries. Query defaults to retrieval-only; select `mode: "answer"` for synthesis. Chat always
+uses answer mode. See the [4.7 public API contract](../../docs/WORKPLACE_API_4.7.md).
+User registration examples use federated no-password
 mode, linked to an existing identity-provider account; the Owner enables Register users first.
 
 | Step | Example                                | Problem/capability                                                                                                                        | Command                                                   |

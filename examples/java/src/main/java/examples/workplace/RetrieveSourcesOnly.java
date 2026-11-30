@@ -11,9 +11,9 @@ import examples.SmartSearchConnectionConfig;
 /**
  * Get the evidence for a question without an answer: the documents an answer would be built from.
  *
- * <p>{@code query} in {@code RETRIEVAL_ONLY} mode runs the same document selection as an answer
- * but calls no language model. Use it when you show the sources in your own interface, or pass
- * them to your own language model. It is faster than an answer and has no model cost.
+ * <p>{@code query} in {@code RETRIEVAL_ONLY} mode retrieves evidence for a question
+ * and skips answer synthesis. Planning and retrieval may still use models. Use it when you
+ * show the sources in your own interface, or pass them to your own language model.
  *
  * <p>Compared with {@code search}: search returns a results list for a query; retrieval-only
  * returns the evidence Workplace would give its answering agent for a question, with the same
@@ -23,7 +23,8 @@ import examples.SmartSearchConnectionConfig;
  * {@code sources} (title, snippet, source_url, source_id, document_id, score, n), an empty
  * {@code citations} list, and no {@code answer}.
  *
- * <p><b>Precondition.</b> Your service key is a member of SMARTSEARCH_WORKSPACE_ID.
+ * <p><b>Precondition.</b> Your service key is a member of SMARTSEARCH_WORKSPACE_ID, with an
+ * active agent/model and agentic entitlement. Use search for retrieval without an active agent.
  * Run: {@code ./run.sh RetrieveSourcesOnly "What is a normal blood pressure?"}
  *
  * <p>Learning checkpoint: predict the change, run this step, then inspect documents, sources or the final answer for this caller.
@@ -46,7 +47,7 @@ public final class RetrieveSourcesOnly {
                 WorkspaceQueryRequest request = WorkspaceQueryRequest.builder(
                     question
                 )
-                    .mode(Mode.RETRIEVAL_ONLY) // sources only, no model call
+                    .mode(Mode.RETRIEVAL_ONLY) // sources only, no answer synthesis
                     .memoryMode(MemoryMode.STANDARD) // set explicitly: the default may record memory
                     .build();
 

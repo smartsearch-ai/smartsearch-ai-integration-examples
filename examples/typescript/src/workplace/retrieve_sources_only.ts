@@ -3,7 +3,7 @@
  *
  * Step 34: Query in retrieval-only mode: the evidence without an answer.
  * Run: npm run example -- retrieve_sources_only [query]
- * Requires workspace membership and permitted source evidence; no answering agent is needed.
+ * Requires workspace membership, permitted sources, an active agent/model and agentic entitlement.
  * Standard memory keeps service callers from sharing long-term personal memory.
  * Expected: source titles and a sources count, without a generated answer.
  * If refused: check membership and allowed sources with your Owner.

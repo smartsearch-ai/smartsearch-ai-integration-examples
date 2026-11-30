@@ -57,7 +57,8 @@ adding a filter, for example, so you can see the filter's effect. You do not nee
    ```
 
 2. **The SDK preview.** Public package publication is pending. Install the wheel supplied by
-   SmartSearch AI into that same virtual environment:
+   SmartSearch AI into that same virtual environment. This learning path targets
+   Python SDK `4.7.0` with SmartSearch 4.7:
 
    ```bash
    python -m pip install /path/to/smartsearch_ai-<version>-py3-none-any.whl
@@ -65,7 +66,8 @@ adding a filter, for example, so you can see the filter's effect. You do not nee
 
    Replace the path and `<version>` with the actual file you received; do not paste the angle
    brackets literally. If you do not have the wheel yet, obtain it before continuing. The
-   public package version differs from the internal release number. Once the public package
+   Python package follows the platform version line; the public Java artifact has its own
+   version. Once the public package
    is published, installation by package name will be available. Its dependencies include
    `httpx` and `pydantic`.
 
@@ -221,13 +223,15 @@ is assigned to. The [search guide](../java/SEARCH_GUIDE.md) (written for Java; t
 
 ### Part 3: Workplace as your service
 
-All need `SMARTSEARCH_WORKSPACE_ID`, a workspace your key is a member of; answers also need an
-answering agent in it. Which call to use:
+All need `SMARTSEARCH_WORKSPACE_ID`, a workspace your key is a member of. Query and chat
+also require an active agent/model and agentic entitlement, including retrieval-only query.
+See the [4.7 public API contract](../../docs/WORKPLACE_API_4.7.md). Which call to use:
 
-- **search**: a list of matching documents, no language model. Use it for a results page.
+- **search**: a list of matching documents, no generated answer. Use it for a results page.
 - **query**: one question, one answer written from the documents with its sources, or only the
-  sources (retrieval only). Use it for a question box, or to feed your own model.
-- **chat**: like query, in a conversation where follow-up questions build on earlier turns.
+  sources (retrieval only, the default). Set `mode` to `answer` explicitly for an answer.
+  Use it for a question box, or to feed your own model.
+- **chat**: always answer mode, in a conversation where follow-up questions reuse `session_id`.
 
 | Step | Example | What you learn | Run |
 |---|---|---|---|

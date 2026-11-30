@@ -61,7 +61,7 @@ and compare. You learn more from that comparison than from running all 44 exampl
 
    Replace `<version>` with the version of the supplied files; it is a placeholder, not shell
    syntax to paste literally. The version must match `smartsearch-ai.version` in `pom.xml`
-   (currently `0.1.0-SNAPSHOT`). The internal release number is not the public Maven version.
+   (currently `0.2.0-SNAPSHOT`, targeting SmartSearch 4.7). The internal release number is not the public Maven version.
    If you have not received the preview artifacts, obtain them before continuing; a failed
    dependency download is not an authentication problem.
 
@@ -201,13 +201,15 @@ is assigned to. [SEARCH_GUIDE.md](SEARCH_GUIDE.md) explains the concepts.
 
 ### Part 3: Workplace as your service
 
-All need `SMARTSEARCH_WORKSPACE_ID`, a workspace your key is a member of; answers also need an
-answering agent in it. Which call to use:
+All need `SMARTSEARCH_WORKSPACE_ID`, a workspace your key is a member of. Query and chat
+also require an active agent/model and agentic entitlement, including retrieval-only query.
+See the [4.7 public API contract](../../docs/WORKPLACE_API_4.7.md). Which call to use:
 
-- **search**: a list of matching documents, no language model. Use it for a results page.
+- **search**: a list of matching documents, no generated answer. Use it for a results page.
 - **query**: one question, one answer written from the documents with its sources, or only the
-  sources (retrieval only). Use it for a question box, or to feed your own model.
-- **chat**: like query, in a conversation where follow-up questions build on earlier turns.
+  sources (retrieval only, the default). Set `mode` to `answer` explicitly for an answer.
+  Use it for a question box, or to feed your own model.
+- **chat**: always answer mode, in a conversation where follow-up questions reuse `session_id`.
 
 | Step | Example | What you learn | Run |
 |---|---|---|---|

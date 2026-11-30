@@ -10,6 +10,11 @@ Each script contains its request and a formatted sample JSON comment. Shared
 No SmartSearch SDK package is needed. This folder demonstrates the curated public
 integration API; it is not a complete platform API reference.
 
+For the 4.7 routes, mode defaults, authentication, optional request fields and
+streaming contract, see [Workplace public API](../../docs/WORKPLACE_API_4.7.md).
+`query` accepts either mode and defaults to `retrieval_only`; only `chat` forces
+answer mode. The same contract applies to the Java and Python SDKs.
+
 ## Choose your first task
 
 | You want to… | Start with | What you need |

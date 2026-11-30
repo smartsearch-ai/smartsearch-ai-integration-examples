@@ -168,11 +168,15 @@ intact; a facet example is not a reason to relax them.
 Project search (this guide) searches a project with SSPL. **Workplace** is the separate search and
 answer engine for company knowledge in workspaces, with three calls:
 
-- **search**: the matching documents, no language model; for a results list (`SearchWorkplaceAsService`).
+- **search**: the matching documents, no generated answer; for a results list (`SearchWorkplaceAsService`).
 - **query**: one question, one answer written from the documents with its sources, or the sources
-  only; for a question box or your own model (`AskAQuestion`, `RetrieveSourcesOnly`, `StreamAnAnswer`).
-- **chat**: like query, in a conversation where follow-ups build on earlier turns
+  only (the default); select answer mode explicitly (`AskAQuestion`, `RetrieveSourcesOnly`, `StreamAnAnswer`).
+- **chat**: always answer mode, in a conversation where follow-ups reuse the session ID
   (`ChatWithFollowUpQuestions`, `StreamChatAnswer`).
+
+Query and chat require an active agent/model and agentic entitlement, including retrieval-only
+queries. Search does not require an active answering agent. See the
+[4.7 public API contract](../../docs/WORKPLACE_API_4.7.md) for mode, streaming and access requirements.
 
 ## Acting as your users
 
