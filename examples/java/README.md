@@ -61,7 +61,8 @@ and compare. You learn more from that comparison than from running all 44 exampl
 
    Replace `<version>` with the version of the supplied files; it is a placeholder, not shell
    syntax to paste literally. The version must match `smartsearch-ai.version` in `pom.xml`
-   (currently `0.2.0-SNAPSHOT`, targeting SmartSearch 4.7). The internal release number is not the public Maven version.
+   (currently `0.2.0`, targeting SmartSearch 4.7). This final release version is prepared locally
+   but is not yet published to Maven Central. The internal release number is not the public Maven version.
    If you have not received the preview artifacts, obtain them before continuing; a failed
    dependency download is not an authentication problem.
 

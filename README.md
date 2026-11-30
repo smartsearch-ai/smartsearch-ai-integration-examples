@@ -6,8 +6,8 @@ are written for developers who have never used SmartSearch AI: follow the learni
 step, and read each example's comments alongside its output.
 
 > **Status:** preview. All four versions follow the same learning path.
-> The 4.7 integration target uses public Java `0.2.0-SNAPSHOT` and Python `4.7.0`.
-> Package publication is pending;
+> The 4.7 integration target uses public Java `0.2.0` and Python `4.7.0`.
+> These release versions are prepared; Maven Central and PyPI publication are still pending.
 > follow the local artifact setup instructions below. TypeScript uses Node native HTTP calls;
 > REST uses `curl`. Neither depends on unpublished SDK packages.
 

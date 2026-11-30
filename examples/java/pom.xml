@@ -11,7 +11,7 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <smartsearch-ai.version>0.2.0-SNAPSHOT</smartsearch-ai.version>
+        <smartsearch-ai.version>0.2.0</smartsearch-ai.version>
     </properties>
 
     <dependencies>
