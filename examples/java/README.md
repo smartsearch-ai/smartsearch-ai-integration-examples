@@ -1,5 +1,8 @@
 # Java examples
 
+For one complete authentication → search → answer → chat program, use the
+[self-contained Workplace quickstart](../../docs/WORKPLACE_QUICKSTART.md#java).
+
 You have an application. Now you want to add a search box, answer questions about company
 documents, or give your users access to those documents. Start with the task you need:
 
@@ -50,21 +53,10 @@ and compare. You learn more from that comparison than from running all 44 exampl
 ## Setup
 
 1. **Java 21+ and Maven 3.9+.**
-2. **The SDK** `co.smartsearchai:smartsearch-ai`. The version is set by the
-   `smartsearch-ai.version` property in [`pom.xml`](pom.xml). Until the SDK is published to
-   Maven Central, install the jar and pom you received from SmartSearch AI into your local
-   Maven repository:
-
-   ```bash
-   mvn install:install-file -Dfile=smartsearch-ai-<version>.jar -DpomFile=smartsearch-ai-<version>.pom
-   ```
-
-   Replace `<version>` with the version of the supplied files; it is a placeholder, not shell
-   syntax to paste literally. The version must match `smartsearch-ai.version` in `pom.xml`
-   (currently `0.2.0`, targeting SmartSearch 4.7). This final release version is prepared locally
-   but is not yet published to Maven Central. The internal release number is not the public Maven version.
-   If you have not received the preview artifacts, obtain them before continuing; a failed
-   dependency download is not an authentication problem.
+2. **The published SDK** `co.smartsearchai:smartsearch-ai:0.2.0` targets SmartSearch 4.7.
+   Maven resolves it from [Maven Central](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/0.2.0/).
+   The version is pinned by `smartsearch-ai.version` in [`pom.xml`](pom.xml).
+   The public Java SDK has its own version; use `0.2.0`, not the platform number.
 
 3. **Settings.** Copy [`.env.example`](../../.env.example) to `.env` at the repository root and
    fill it in. Every URL, key and ID is read from environment variables
@@ -297,7 +289,7 @@ Keep credentials and private document content out of the report.
 
 ## Check changes locally
 
-After installing the SDK preview, run these from `examples/java`. The Python checks use only
+After installing the published SDK, run these from `examples/java`. The Python checks use only
 the standard library and synthetic credentials; HTTP fixtures listen on loopback.
 
 ```bash

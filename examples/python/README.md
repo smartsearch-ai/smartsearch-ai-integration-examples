@@ -1,5 +1,8 @@
 # Python examples
 
+For one complete authentication → search → answer → chat script, use the
+[self-contained Workplace quickstart](../../docs/WORKPLACE_QUICKSTART.md#python).
+
 You want to add search to your application. Start with one result you can inspect, then add
 one feature at a time. Choose your first task:
 
@@ -56,20 +59,14 @@ adding a filter, for example, so you can see the filter's effect. You do not nee
    python3 -m venv .venv && . .venv/bin/activate
    ```
 
-2. **The SDK preview.** Public package publication is pending. Install the wheel supplied by
-   SmartSearch AI into that same virtual environment. This learning path targets
-   Python SDK `4.7.0` with SmartSearch 4.7:
+2. **The published SDK.** Install Python SDK `4.7.0` from [PyPI](https://pypi.org/project/smartsearch-ai/4.7.0/):
 
    ```bash
-   python -m pip install /path/to/smartsearch_ai-<version>-py3-none-any.whl
+   python -m pip install 'smartsearch-ai==4.7.0'
    ```
 
-   Replace the path and `<version>` with the actual file you received; do not paste the angle
-   brackets literally. If you do not have the wheel yet, obtain it before continuing. The
-   Python package follows the platform version line; the public Java artifact has its own
-   version. Once the public package
-   is published, installation by package name will be available. Its dependencies include
-   `httpx` and `pydantic`.
+   This version targets SmartSearch 4.7; its dependencies include `httpx` and `pydantic`.
+   The Python package follows the platform version line; public Java has its own version.
 
    Step 43 (`create_user_assertion`) signs a token with RSA, which Python's standard library
    cannot do; for that step also run `pip install cryptography`.
@@ -285,7 +282,7 @@ Java README: [Administrator setup](../java/README.md#administrator-setup-one-tim
 
 ## Check changes locally
 
-With the SDK preview and example dependencies installed, run from `examples/python`:
+With the published SDK and example dependencies installed, run from `examples/python`:
 
 ```bash
 python -m unittest discover -s tests -v
