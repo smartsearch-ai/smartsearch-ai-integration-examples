@@ -1,5 +1,8 @@
 # REST examples with curl
 
+For a complete standalone authentication → search → answer → chat script, use the
+[Workplace quickstart](../../docs/WORKPLACE_QUICKSTART.md#rest--curl).
+
 You have a service key and want to see the HTTP request. Start with one search,
 read its JSON, then change one field. These 44 examples follow the same learning
 path as the [Java](../java/README.md), [Python](../python/README.md) and

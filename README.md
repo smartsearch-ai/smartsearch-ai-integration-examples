@@ -5,11 +5,13 @@ TypeScript and REST (`curl`). They
 are written for developers who have never used SmartSearch AI: follow the learning path step by
 step, and read each example's comments alongside its output.
 
-> **Status:** preview. All four versions follow the same learning path.
-> The 4.7 integration target uses public Java `0.2.0` and Python `4.7.0`.
-> These release versions are prepared; Maven Central and PyPI publication are still pending.
-> follow the local artifact setup instructions below. TypeScript uses Node native HTTP calls;
-> REST uses `curl`. Neither depends on unpublished SDK packages.
+> The SmartSearch 4.7 integration target uses published Java
+> [`0.2.0`](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/0.2.0/)
+> and Python [`4.7.0`](https://pypi.org/project/smartsearch-ai/4.7.0/).
+> TypeScript uses Node native HTTP calls; REST uses `curl`.
+
+Start with the [complete Workplace quickstart](docs/WORKPLACE_QUICKSTART.md): self-contained
+Java, Python and REST programs covering authentication, search, answers and chat follow-ups.
 
 ## What you can do
 

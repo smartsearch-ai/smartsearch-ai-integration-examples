@@ -3,9 +3,12 @@
 Java, Python and direct HTTP clients use the same public Gateway routes. These
 operations already exist; SDK 4.7 alignment adds request-field coverage and clearer
 contracts. Public Java uses `co.smartsearchai:smartsearch-ai:0.2.0`;
-Python uses `smartsearch-ai` version `4.7.0`. These release versions are prepared,
-but Maven Central and PyPI publication are still pending. Use supplied artifacts
-until publication is verified; a version number alone does not establish availability.
+Python uses `smartsearch-ai` version `4.7.0`. These specific releases are available from
+[Maven Central](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/0.2.0/)
+and [PyPI](https://pypi.org/project/smartsearch-ai/4.7.0/).
+
+For complete setup, authentication and runnable Java/Python/REST programs, start with the
+[Workplace quickstart](WORKPLACE_QUICKSTART.md).
 
 ## Routes and modes
 
@@ -44,35 +47,36 @@ do not grant access. See the [administrator setup](../README.md#what-your-admini
 
 Use your actual Gateway origin, workspace ID and short-lived token. The placeholders
 below are not credentials. `memory_mode: standard` disables long-term memory for
-these examples; conversation continuation uses `session_id` separately.
+these examples; conversation continuation uses `session_id` separately. Request
+`options.output: full` to inspect the answer, effective mode and sources shown here.
 
 ```bash
 curl --fail-with-body --silent --show-error \
   "$SMARTSEARCH_API_BASE_URL/workspace/v1/workspaces/$SMARTSEARCH_WORKSPACE_ID/search" \
   -H "Authorization: Bearer $SMARTSEARCH_ACCESS_TOKEN" \
   -H 'Content-Type: application/json' -H 'Accept: application/json' \
-  --data '{"query":"travel policy","memory_mode":"standard"}'
+  --data '{"query":"travel policy","memory_mode":"standard","options":{"output":"full","include_sources":true}}'
 ```
 
 For `/query`, choose the body explicitly:
 
 ```json
-{"query":"What is our travel policy?","mode":"answer","memory_mode":"standard"}
+{"query":"What is our travel policy?","mode":"answer","memory_mode":"standard","options":{"output":"full","include_sources":true}}
 ```
 
 ```json
-{"query":"What is our travel policy?","mode":"retrieval_only","memory_mode":"standard"}
+{"query":"What is our travel policy?","mode":"retrieval_only","memory_mode":"standard","options":{"output":"full","include_sources":true}}
 ```
 
 For `/chat`, send the first question without a session. Continue using the
 `session_id` returned by that response, with the same authorized identity:
 
 ```json
-{"query":"Who owns our travel policy?","memory_mode":"standard"}
+{"query":"Who owns our travel policy?","memory_mode":"standard","options":{"output":"full","include_sources":true}}
 ```
 
 ```json
-{"query":"When was it updated?","session_id":"returned-session-id","memory_mode":"standard"}
+{"query":"When was it updated?","session_id":"returned-session-id","memory_mode":"standard","options":{"output":"full","include_sources":true}}
 ```
 
 Read `status`, `run_id`, `mode` and `sources` from the response. Answer mode also
