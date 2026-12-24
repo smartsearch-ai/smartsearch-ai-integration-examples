@@ -23,6 +23,12 @@ Copy the new source ID and one-time secret together. Reuse that pair on each upl
 
 If the source changes ownership later, HTTP 403 with `CRAWLER_MANAGED_SOURCE` or `CRAWLER_OUTPUT_OWNED` means the batch cannot go there. Stop and obtain a separate destination. The examples never retry or provision resources.
 
+### Retry a batch or publish a revision
+
+Retry an interrupted upload with the same payload. Workspace can return the original processing job for an identical batch. Replaying an old batch after a later edit can leave the newer edit in place, even when the old batch reports a successful receipt.
+
+For a real change, including a permission change, keep the document ID stable and send the new revision with its actual `updated_at` timestamp. Check the resulting document visibility with a separate authorized search identity.
+
 ## Run one example
 
 Export these settings in your shell. The programs read the process environment. Use the same test identity across languages.
