@@ -1,7 +1,7 @@
 """Run complete programs against loopback HTTP with synthetic credentials only.
 
 First compile Java and generate target/quickstart-classpath.txt (see the guide).
-Run this suite with Python's published smartsearch-ai==4.7.0 installed.
+Run this suite with Python's smartsearch-ai==4.7.1 installed.
 """
 import json
 import os

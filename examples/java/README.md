@@ -1,5 +1,7 @@
 # Java examples
 
+To insert documents with a scoped key, follow the [upload walkthrough](../../docs/WORKPLACE_INGESTION.md). That example runs separately from service sign-in.
+
 For one complete authentication → search → answer → chat program, use the
 [self-contained Workplace quickstart](../../docs/WORKPLACE_QUICKSTART.md#java).
 
@@ -53,10 +55,10 @@ and compare. You learn more from that comparison than from running all 44 exampl
 ## Setup
 
 1. **Java 21+ and Maven 3.9+.**
-2. **The published SDK** `co.smartsearchai:smartsearch-ai:0.2.0` targets SmartSearch 4.7.
-   Maven resolves it from [Maven Central](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/0.2.0/).
+2. **SDK version** `co.smartsearchai:smartsearch-ai:0.3.0` targets SmartSearch 4.7.
+   Check availability on [Maven Central](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/).
    The version is pinned by `smartsearch-ai.version` in [`pom.xml`](pom.xml).
-   The public Java SDK has its own version; use `0.2.0`, not the platform number.
+   The public Java SDK has its own version; use `0.3.0` for these examples.
 
 3. **Settings.** Copy [`.env.example`](../../.env.example) to `.env` at the repository root and
    fill it in. Every URL, key and ID is read from environment variables

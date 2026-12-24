@@ -1,11 +1,13 @@
 # Workplace public API — SmartSearch 4.7
 
-Java, Python and direct HTTP clients use the same public Gateway routes. These
-operations already exist; SDK 4.7 alignment adds request-field coverage and clearer
-contracts. Public Java uses `co.smartsearchai:smartsearch-ai:0.2.0`;
-Python uses `smartsearch-ai` version `4.7.0`. These specific releases are available from
-[Maven Central](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/0.2.0/)
-and [PyPI](https://pypi.org/project/smartsearch-ai/4.7.0/).
+[Load documents into an existing Workspace](WORKPLACE_INGESTION.md) using Java, Python, TypeScript or curl. The walkthrough includes group, role and security-key examples.
+
+Java, Python, TypeScript and REST use the same Gateway routes. Uploads require the
+Workspace API release that supports `workspace_upload`. The examples target Java
+`co.smartsearchai:smartsearch-ai:0.3.0` and Python `smartsearch-ai==4.7.1`.
+Check package availability on
+[Maven Central](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/)
+and [PyPI](https://pypi.org/project/smartsearch-ai/).
 
 For complete setup, authentication and runnable Java/Python/REST programs, start with the
 [Workplace quickstart](WORKPLACE_QUICKSTART.md).

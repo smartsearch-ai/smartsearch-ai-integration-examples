@@ -1,5 +1,7 @@
 # TypeScript examples
 
+To insert documents with a scoped key, follow the [upload walkthrough](../../docs/WORKPLACE_INGESTION.md). That example runs separately from service sign-in.
+
 You have a backend, a service key and a search problem. Start with one working request, inspect
 its output, then change one thing. These 44 small examples follow the same learning path as the
 [Java](../java/README.md) and [Python](../python/README.md) examples.

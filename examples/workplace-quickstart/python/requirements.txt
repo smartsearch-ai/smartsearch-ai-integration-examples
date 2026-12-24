@@ -1,1 +1,1 @@
-smartsearch-ai==4.7.0
+smartsearch-ai==4.7.1

@@ -1,5 +1,7 @@
 # Python examples
 
+To insert documents with a scoped key, follow the [upload walkthrough](../../docs/WORKPLACE_INGESTION.md). That example runs separately from service sign-in.
+
 For one complete authentication → search → answer → chat script, use the
 [self-contained Workplace quickstart](../../docs/WORKPLACE_QUICKSTART.md#python).
 
@@ -59,10 +61,10 @@ adding a filter, for example, so you can see the filter's effect. You do not nee
    python3 -m venv .venv && . .venv/bin/activate
    ```
 
-2. **The published SDK.** Install Python SDK `4.7.0` from [PyPI](https://pypi.org/project/smartsearch-ai/4.7.0/):
+2. **SDK version.** Install Python SDK `4.7.1` from [PyPI](https://pypi.org/project/smartsearch-ai/):
 
    ```bash
-   python -m pip install 'smartsearch-ai==4.7.0'
+   python -m pip install 'smartsearch-ai==4.7.1'
    ```
 
    This version targets SmartSearch 4.7; its dependencies include `httpx` and `pydantic`.
