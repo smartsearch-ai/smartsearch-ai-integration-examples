@@ -10,7 +10,16 @@ This 4.7 walkthrough inserts a refund policy and its parent handbook into one te
 
 The key permits bulk **upserts**. Reusing a document ID can change its text and permissions. The key cannot create or configure Workspaces, sources or agents, search, read job status, delete documents or reprocess them. Crawler destinations and sources with crawler-managed permissions use their own delivery process. A relationship or native ID conveys no crawler authority.
 
-If a crawler manages the selected source, have the Workspace owner create a separate upload source and key. Both sources can coexist in that Workspace. Keep the crawler on its original source. Use the new source ID and key together for every application upload.
+### Issue the key in Admin
+
+Sign in as a Workspace owner with edit permission. Choose the starting point for this publisher.
+
+- **Workspace** — Open the Workspace, choose **Keys**, then find **Document keys**. Enter a key name and select a source. Leave **Upload documents** selected.
+- **Service account** — In **User Management**, edit an active service account. Under **Workspace source access**, select a Workspace where the account is an active member. Choose the source under **Document uploads**. The key uses the account's saved expiration. Disabling the account or rotating its OAuth secret leaves the upload key active. Revoke it separately in **Workspace → Keys**.
+
+For an ordinary upload source, select **Create document key**. If a crawler manages the source, review the proposed name and select **Create upload source and key**. Admin creates a separate source in the same Workspace and binds the key to that new source. The crawler keeps its original source, documents and permissions.
+
+Copy the new source ID and one-time secret together. Reuse that pair on each upload. If the source was created but key issuance failed, select the new source and retry only the key step after checking the key list.
 
 If the source changes ownership later, HTTP 403 with `CRAWLER_MANAGED_SOURCE` or `CRAWLER_OUTPUT_OWNED` means the batch cannot go there. Stop and obtain a separate destination. The examples never retry or provision resources.
 
