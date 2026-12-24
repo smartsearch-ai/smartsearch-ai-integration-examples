@@ -1,14 +1,16 @@
 # SmartSearch AI Integration Examples
 
+[Load documents into an existing Workspace](docs/WORKPLACE_INGESTION.md) using Java, Python, TypeScript or curl. The walkthrough includes group, role and security-key examples.
+
 Runnable examples that show how to integrate with **SmartSearch AI** from Java, Python,
 TypeScript and REST (`curl`). They
 are written for developers who have never used SmartSearch AI: follow the learning path step by
 step, and read each example's comments alongside its output.
 
-> The SmartSearch 4.7 integration target uses published Java
-> [`0.2.0`](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/0.2.0/)
-> and Python [`4.7.0`](https://pypi.org/project/smartsearch-ai/4.7.0/).
-> TypeScript uses Node native HTTP calls; REST uses `curl`.
+> These SmartSearch 4.7 examples target Java
+> [`0.3.0`](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/)
+> and Python [`4.7.1`](https://pypi.org/project/smartsearch-ai/).
+> The TypeScript examples use Node.js fetch. REST examples use `curl`. Check registry availability before installing.
 
 Start with the [complete Workplace quickstart](docs/WORKPLACE_QUICKSTART.md): self-contained
 Java, Python and REST programs covering authentication, search, answers and chat follow-ups.

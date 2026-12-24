@@ -1,0 +1,48 @@
+{
+  "documents": [
+    {
+      "document_id": "demo-refunds-001",
+      "source_type": "manual",
+      "source_native_id": "refunds-001",
+      "title": "Refund policy",
+      "content": "Refunds are available within 30 days of purchase.",
+      "snippet": "Request a refund within 30 days.",
+      "source_url": "https://example.com/handbook/refunds",
+      "author": "Customer Support",
+      "published_at": "2026-01-01T12:00:00Z",
+      "updated_at": "2026-01-10T12:00:00Z",
+      "tenant_id": "TENANT_ID",
+      "owners": ["PRINCIPAL_ID"],
+      "groups": ["demo-support"],
+      "roles": ["demo-refund-reviewer"],
+      "security_keys": [],
+      "metadata": {
+        "department": "Support",
+        "topics": ["payments", "refunds"]
+      },
+      "relationships": [
+        {
+          "type": "contained_in",
+          "target": {
+            "source_id": "SOURCE_ID",
+            "native_id": "handbook"
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "demo-handbook-001",
+      "source_type": "manual",
+      "source_native_id": "handbook",
+      "title": "Support handbook",
+      "content": "The handbook covers payments, refunds and returns.",
+      "source_url": "https://example.com/handbook",
+      "updated_at": "2026-01-10T12:00:00Z",
+      "tenant_id": "TENANT_ID",
+      "owners": ["PRINCIPAL_ID"],
+      "groups": ["demo-supervisors"],
+      "roles": ["demo-policy-editor"],
+      "security_keys": ["demo-handbook-read", "demo-audit-read"]
+    }
+  ]
+}

@@ -1,18 +1,19 @@
 # Workplace quickstart: Java, Python and REST
 
+[Load documents into an existing Workspace](WORKPLACE_INGESTION.md) using Java, Python, TypeScript or curl. The walkthrough includes group, role and security-key examples.
+
 Run a complete flow with one authorized service identity: retrieve sources, generate an
 answer, start a chat and continue it with the returned session ID. Each program includes
 client setup, authentication, requests, response handling and cleanup. Choose one language;
 you do not need the other example projects or their helper classes.
 
-| Example | Requirements | Published dependency |
+| Example | Requirements | Target dependency |
 |---|---|---|
-| [Java program](../examples/workplace-quickstart/java/src/main/java/SmartSearchExample.java) and [Maven project](../examples/workplace-quickstart/java/pom.xml) | Java 21+, Maven 3.9+ | [`co.smartsearchai:smartsearch-ai:0.2.0`](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/0.2.0/) |
-| [Python program](../examples/workplace-quickstart/python/example.py) and [requirements](../examples/workplace-quickstart/python/requirements.txt) | Python 3.10+ | [`smartsearch-ai==4.7.0`](https://pypi.org/project/smartsearch-ai/4.7.0/) |
+| [Java program](../examples/workplace-quickstart/java/src/main/java/SmartSearchExample.java) and [Maven project](../examples/workplace-quickstart/java/pom.xml) | Java 21+, Maven 3.9+ | [`co.smartsearchai:smartsearch-ai:0.3.0`](https://repo.maven.apache.org/maven2/co/smartsearchai/smartsearch-ai/) |
+| [Python program](../examples/workplace-quickstart/python/example.py) and [requirements](../examples/workplace-quickstart/python/requirements.txt) | Python 3.10+ | [`smartsearch-ai==4.7.1`](https://pypi.org/project/smartsearch-ai/) |
 | [Complete REST script](../examples/workplace-quickstart/rest/example.sh) | Bash 3.2+, curl 7.76+, jq 1.6+ | None |
 
-These specific SDK versions are published and target SmartSearch platform 4.7. Java has its
-own version line; do not substitute `4.7.0` as its Maven version.
+These client versions target SmartSearch platform 4.7.0. Check the registries for availability before running.
 
 ## 1. Prepare access and searchable data
 

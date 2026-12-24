@@ -1,5 +1,7 @@
 # REST examples with curl
 
+To insert documents with a scoped key, follow the [upload walkthrough](../../docs/WORKPLACE_INGESTION.md). That example runs separately from service sign-in.
+
 For a complete standalone authentication → search → answer → chat script, use the
 [Workplace quickstart](../../docs/WORKPLACE_QUICKSTART.md#rest--curl).
 

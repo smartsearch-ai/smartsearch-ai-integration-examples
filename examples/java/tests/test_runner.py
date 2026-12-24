@@ -7,6 +7,7 @@ Maven and Java are replaced with local mocks; no service calls are made.
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,12 @@ class RunnerTests(unittest.TestCase):
         """Apostrophes, quotes, whitespace, Unicode and empty arguments survive."""
         with tempfile.TemporaryDirectory() as directory:
             mock_path = pathlib.Path(directory)
+            # Keep the mock classpath away from the compiled SDK examples and any local .env.
+            project = mock_path / "examples/java"
+            sources = project / "src/main/java/examples/search"
+            sources.mkdir(parents=True)
+            (sources / "FirstSearch.java").touch()
+            shutil.copy2(pathlib.Path(__file__).resolve().parents[1] / "run.sh", project)
             maven = mock_path / "mvn"
             maven.write_text(
                 "#!/usr/bin/env bash\nmkdir -p target\nprintf '%s' dummy > target/example-classpath.txt\n"
@@ -33,7 +40,7 @@ class RunnerTests(unittest.TestCase):
             values = ["What's new?", 'say "hello"', "two words", "", "café ☕", "$(no-command)"]
             environment = {**os.environ, "PATH": str(mock_path) + os.pathsep + os.environ["PATH"]}
             result = subprocess.run(
-                ["./run.sh", "FirstSearch", *values], env=environment,
+                ["./run.sh", "FirstSearch", *values], cwd=project, env=environment,
                 check=True, capture_output=True, text=True,
             )
             self.assertEqual(json.loads(result.stdout), values)
