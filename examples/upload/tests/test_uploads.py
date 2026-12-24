@@ -89,7 +89,7 @@ class UploadExamples(unittest.TestCase):
         cls.worker.join()
         cls.server.server_close()
 
-    def check_programs(self, status, receipt, success):
+    def check_programs(self, status, receipt, success, *, crawler_managed=False):
         env = {
             "PATH": os.environ["PATH"],
             "HOME": os.environ["HOME"],
@@ -108,6 +108,7 @@ class UploadExamples(unittest.TestCase):
                     command, cwd=directory, env=env, timeout=20, text=True, capture_output=True
                 )
                 output = result.stdout + result.stderr
+                self.assertEqual("separate upload source and key" in output, crawler_managed, output)
                 self.assertNotIn(KEY, output)
                 self.assertNotIn("Refunds are available", output)
                 self.assertEqual(result.returncode == 0, success, output)
@@ -128,6 +129,16 @@ class UploadExamples(unittest.TestCase):
 
     def test_denied(self):
         self.check_programs(403, {"error": {"message": KEY}}, False)
+
+    def test_crawler_ownership_guidance(self):
+        for code in ("CRAWLER_MANAGED_SOURCE", "CRAWLER_OUTPUT_OWNED"):
+            with self.subTest(code=code):
+                receipt = {"error": {"code": code, "message": KEY}}
+                self.check_programs(403, receipt, False, crawler_managed=True)
+
+    def test_ownership_guidance_requires_forbidden_status(self):
+        receipt = {"error": {"code": "CRAWLER_MANAGED_SOURCE", "message": KEY}}
+        self.check_programs(500, receipt, False)
 
     def test_does_not_follow_redirect(self):
         self.check_programs(307, {}, False)

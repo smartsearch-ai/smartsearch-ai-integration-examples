@@ -48,8 +48,10 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         count = main()
-    except (OSError, ValueError, KeyError, TypeError, SmartSearchError):
-        sys.exit(
-            "Upload failed. Check the destination, key and batch before retrying."
-        )
+    except (OSError, ValueError, KeyError, TypeError, SmartSearchError) as failure:
+        if isinstance(failure, SmartSearchError) and failure.code == "CRAWLER_MANAGED_SOURCE":
+            sys.exit(
+                "A crawler manages this source. Ask the Workspace owner for a separate upload source and key."
+            )
+        sys.exit("Upload failed. Check the destination, key and batch before retrying.")
     print(f"Accepted {count} documents")

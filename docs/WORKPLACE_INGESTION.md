@@ -10,6 +10,10 @@ This 4.7 walkthrough inserts a refund policy and its parent handbook into one te
 
 The key permits bulk **upserts**. Reusing a document ID can change its text and permissions. The key cannot create or configure Workspaces, sources or agents, search, read job status, delete documents or reprocess them. Crawler destinations and sources with crawler-managed permissions use their own delivery process. A relationship or native ID conveys no crawler authority.
 
+If a crawler manages the selected source, have the Workspace owner create a separate upload source and key. Both sources can coexist in that Workspace. Keep the crawler on its original source. Use the new source ID and key together for every application upload.
+
+If the source changes ownership later, HTTP 403 with `CRAWLER_MANAGED_SOURCE` or `CRAWLER_OUTPUT_OWNED` means the batch cannot go there. Stop and obtain a separate destination. The examples never retry or provision resources.
+
 ## Run one example
 
 Export these settings in your shell. The programs read the process environment. Use the same test identity across languages.

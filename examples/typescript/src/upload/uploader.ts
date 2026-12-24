@@ -19,6 +19,25 @@ function gatewayOrigin(value: string): string {
   return url.origin;
 }
 
+export class CrawlerManagedSourceError extends Error {
+  constructor() {
+    super(
+      "A crawler manages this source. Ask the Workspace owner for a separate upload source and key.",
+    );
+  }
+}
+
+async function crawlerManaged(response: Response): Promise<boolean> {
+  // Only recognize known ownership codes. Error bodies can echo credentials.
+  try {
+    const body = object(await response.json());
+    const code = object(body.error).code;
+    return code === "CRAWLER_MANAGED_SOURCE" || code === "CRAWLER_OUTPUT_OWNED";
+  } catch {
+    return false;
+  }
+}
+
 /** This Node.js helper binds one key to one destination. Never put it in a browser bundle. */
 export class WorkspaceUploader {
   readonly #url: string;
@@ -67,7 +86,12 @@ export class WorkspaceUploader {
       signal: AbortSignal.timeout(60000),
     });
     if (response.status !== 200) {
-      await response.body?.cancel();
+      if (response.status === 403 && (await crawlerManaged(response))) {
+        throw new CrawlerManagedSourceError();
+      }
+      if (!response.bodyUsed) {
+        await response.body?.cancel();
+      }
       throw new Error("Upload failed with HTTP " + response.status);
     }
     let receipt: ObjectBody;

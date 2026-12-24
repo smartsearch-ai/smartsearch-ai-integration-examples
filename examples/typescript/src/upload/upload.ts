@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { require as setting } from "../common.js";
 import { object, type ObjectBody } from "../contracts.js";
-import { WorkspaceUploader } from "./uploader.js";
+import { CrawlerManagedSourceError, WorkspaceUploader } from "./uploader.js";
 
 async function sample(sourceId: string): Promise<ObjectBody[]> {
   const path = new URL("../../../../upload/documents.json", import.meta.url);
@@ -38,9 +38,13 @@ async function main(): Promise<void> {
   console.log("Accepted " + documents.length + " documents");
 }
 
-main().catch(() => {
+main().catch((error: unknown) => {
+  process.exitCode = 1;
+  if (error instanceof CrawlerManagedSourceError) {
+    console.error(error.message);
+    return;
+  }
   console.error(
     "Upload failed. Check settings and batch status before retrying.",
   );
-  process.exitCode = 1;
 });

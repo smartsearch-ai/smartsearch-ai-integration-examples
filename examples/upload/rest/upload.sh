@@ -81,6 +81,13 @@ status=$(printf 'Authorization: ApiKey %s\n' "$upload_key" |
     --data-binary "@$workdir/batch.json" --output "$workdir/receipt.json" \
     --write-out '%{http_code}' "$destination") || fail_upload
 unset upload_key
+# Never echo response text. It may contain credentials or document content.
+if [[ "$status" == 403 ]] && jq -e '
+  .error.code == "CRAWLER_MANAGED_SOURCE" or .error.code == "CRAWLER_OUTPUT_OWNED"
+' "$workdir/receipt.json" >/dev/null 2>&1; then
+  printf '%s\n' 'A crawler manages this source. Ask the Workspace owner for a separate upload source and key.' >&2
+  exit 1
+fi
 [[ "$status" == 200 ]] || fail_upload
 
 # Reject fractional, string and boolean counts even if they coerce to the expected number.
